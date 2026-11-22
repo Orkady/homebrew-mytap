@@ -1,6 +1,6 @@
 cask "micyou" do
-  version "2.2.1"
-  sha256 "8f3ba71aaad29f850eed35a6acd90ef9f0cdc97fcf1a304584fe0baf8b4bd829"
+  version "2.2.3"
+  sha256 "d2a8d1efd33830d5e748f2d849b1509f3a73a13cda30f307a080fc4c3b0bee7e"
 
   url "https://github.com/MicYou-Dev/MicYou/releases/download/v#{version}/MicYou-macOS-#{version}-arm64.dmg"
   name "MicYou"
