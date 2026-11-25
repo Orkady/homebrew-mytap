@@ -1,6 +1,6 @@
 cask "mygo-music" do
-  version "0.1.25"
-  sha256 "589373d58a6b2a9c2dcdcb2ca7ecfc0b5ca43d029174e73240eed491e94a211d"
+  version "0.1.26"
+  sha256 "477391ea53a2cda47dfa9428f8a1bc50c0cf3e91598b05b31a09ddc28420967d"
 
   url "https://github.com/egoist/mygo-music/releases/download/v#{version}/mygo-music-#{version}-arm64.dmg"
   name "MyGo Music"
