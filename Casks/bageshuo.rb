@@ -1,6 +1,6 @@
 cask "bageshuo" do
-  version "1.2.0"
-  sha256 "3de5b9268b70588775db13d7da7931a829b887eedcf9bf02ce1222a27e913a8f"
+  version "1.2.1"
+  sha256 "fe07ab1ef6a2ab0f2cec61456ba8f83060dc04d0a2cb4336c13b59b3e5d7b665"
 
   url "https://codown.youdao.com/bageshuo/releases/#{version}/bageshuo_#{version}_darwin-universal.app.tar.gz"
   name "网易叭哥说"
