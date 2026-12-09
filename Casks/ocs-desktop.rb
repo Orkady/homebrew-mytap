@@ -1,6 +1,6 @@
 cask "ocs-desktop" do
-  version "3.11.1"
-  sha256 "1db1d2e2536c2fd2ae9c54ad569b25d3b3500df9b6f16c59c6d743090f9d3f57"
+  version "3.13.0"
+  sha256 "a353e1de5ea7a4a07903d39fb8089b40037753be2cb77fd368d32dc5713b84d9"
 
   url "https://github.com/ocsjs/ocs-desktop/releases/download/v#{version}/ocs-#{version}-setup-mac-arm64.dmg"
   name "OCS Desktop"
