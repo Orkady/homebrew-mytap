@@ -31,18 +31,19 @@ brew upgrade ocs-desktop
 | [micyou](Casks/micyou.rb) | 把 Android 手机当电脑麦克风 | GitHub Releases | macOS (Apple Silicon) |
 | [mygo-music](Casks/mygo-music.rb) | 原生插件式音乐播放器（Go + MyGo） | GitHub Releases | macOS 13+ (Apple Silicon) |
 | [bageshuo](Casks/bageshuo.rb) | 网易叭哥说，AI 语音输入与翻译工具 | 网易有道官方 CDN + JSON 更新接口 | macOS 11+ (Apple Silicon / Intel) |
+| [pi-web](Casks/pi-web.rb) | pi coding agent 的本地浏览器 UI 桌面应用 | GitHub Releases | macOS 13.5+ (Apple Silicon) |
 
 ### 不同分发模式的差异
 
-以下三个 cask 分别展示了不同的分发方式：
+以下四个 cask 分别展示了不同的分发方式：
 
-| | ocs-desktop | hover-translate | bageshuo |
-|---|---|---|---|
-| 有 GitHub 仓库 | ✅ | ❌ 仅官网 | ❌ 仅官网 |
-| `livecheck` 策略 | `:github_latest` | `:sparkle` | `:json` |
-| 版本来源 | GitHub Releases API | `appcast.xml` | `latest.json` 的 `version` 字段 |
-| 代码签名 | adhoc，未公证（签名损坏） | Developer ID，**已公证** | Developer ID，**已公证** |
-| 需要 `xattr` 绕过 | ✅ 需要 | ❌ 不需要 | ❌ 不需要 |
+| | ocs-desktop | hover-translate | bageshuo | pi-web |
+|---|---|---|---|---|
+| 有 GitHub 仓库 | ✅ | ❌ 仅官网 | ❌ 仅官网 | ✅ |
+| `livecheck` 策略 | `:github_latest` | `:sparkle` | `:json` | `:github_latest` |
+| 版本来源 | GitHub Releases API | `appcast.xml` | `latest.json` 的 `version` 字段 | GitHub Releases API |
+| 代码签名 | adhoc，未公证（签名损坏） | Developer ID，**已公证** | Developer ID，**已公证** | adhoc，未公证 |
+| 需要 `xattr` 绕过 | ✅ 需要 | ❌ 不需要 | ❌ 不需要 | ✅ 需要 |
 
 **没有 GitHub 仓库的 cask 一样可以写**，只要满足两点：能拿到稳定的下载 URL，
 以及能找到版本信息源（如 Sparkle appcast、更新页、或自行写 livecheck 规则）。
@@ -58,6 +59,11 @@ Apple Silicon 和 Intel 当前使用同一个包与校验值。
 `brew outdated` 和 `brew upgrade` 中跳过它；如需按 tap 版本检查或升级，
 可加 `--greedy`。这个标记不会开启应用设置中的自动更新开关，tap 中的
 安装版本与校验值仍需单独维护。
+
+`pi-web` 也声明 `auto_updates true`：应用通过菜单栏 π 菜单中的“Update to …”
+自行下载并替换。它要求在 macOS 13.5+ 运行，本 tap 只收录 Apple Silicon 包。
+应用读写与 `pi` CLI 共用的 `~/.pi/agent`，因此 `zap` 清单刻意不包含该目录；
+如需彻底删除 pi 的数据，请自行处理。
 
 ---
 
@@ -224,6 +230,8 @@ GitHub Actions、npm、pip 等生态的依赖），所以本 tap 的版本更新
 - `bageshuo` 的 `zap trash` 清单按应用标识 `com.bageshuo` 的标准路径配置，
   只在显式执行 `brew uninstall --zap` 时清理，可能包含偏好、登录状态与本地历史。
   未启动应用验证实际数据路径；用户主动导出的文档与录音不在清理清单中。
+- `pi-web` 的 `zap trash` 清单依据官方 macOS 应用文档中的路径配置，
+  不包含与 `pi` CLI 共用的 `~/.pi/agent`。
 - 其他 cask 的 `zap trash` 清单基于各自应用的标准路径推导。首次
   `brew uninstall --zap` 后建议核对实际残留并按需修正。
 
