@@ -1,6 +1,6 @@
 cask "pi-web" do
-  version "0.23.0"
-  sha256 "112aec35b1a1c42fbfcedfa1cdbbe579480072e52b74f783f88f15882f37a512"
+  version "0.24.1"
+  sha256 "b38ec5fa3c4ece70768979185f92fa100b7b58f349b27ac16c9b31fc559b6d12"
 
   url "https://github.com/agegr/pi-web/releases/download/v#{version}/Pi-Web-macos-arm64.zip"
   name "Pi Web"
