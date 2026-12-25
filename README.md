@@ -32,18 +32,19 @@ brew upgrade ocs-desktop
 | [mygo-music](Casks/mygo-music.rb) | 原生插件式音乐播放器（Go + MyGo） | GitHub Releases | macOS 13+ (Apple Silicon) |
 | [bageshuo](Casks/bageshuo.rb) | 网易叭哥说，AI 语音输入与翻译工具 | 网易有道官方 CDN + JSON 更新接口 | macOS 11+ (Apple Silicon / Intel) |
 | [pi-web](Casks/pi-web.rb) | pi coding agent 的本地浏览器 UI 桌面应用 | GitHub Releases | macOS 13.5+ (Apple Silicon) |
+| [hongguo-player](Casks/hongguo-player.rb) | 短剧播放器，红果短剧的第三方电脑客户端 | GitHub Releases | macOS (Apple Silicon) |
 
 ### 不同分发模式的差异
 
-以下四个 cask 分别展示了不同的分发方式：
+以下五个 cask 分别展示了不同的分发方式：
 
-| | ocs-desktop | hover-translate | bageshuo | pi-web |
-|---|---|---|---|---|
-| 有 GitHub 仓库 | ✅ | ❌ 仅官网 | ❌ 仅官网 | ✅ |
-| `livecheck` 策略 | `:github_latest` | `:sparkle` | `:json` | `:github_latest` |
-| 版本来源 | GitHub Releases API | `appcast.xml` | `latest.json` 的 `version` 字段 | GitHub Releases API |
-| 代码签名 | adhoc，未公证（签名损坏） | Developer ID，**已公证** | Developer ID，**已公证** | adhoc，未公证 |
-| 需要 `xattr` 绕过 | ✅ 需要 | ❌ 不需要 | ❌ 不需要 | ✅ 需要 |
+| | ocs-desktop | hover-translate | bageshuo | pi-web | hongguo-player |
+|---|---|---|---|---|---|
+| 有 GitHub 仓库 | ✅ | ❌ 仅官网 | ❌ 仅官网 | ✅ | ✅ |
+| `livecheck` 策略 | `:github_latest` | `:sparkle` | `:json` | `:github_latest` | `:github_latest` |
+| 版本来源 | GitHub Releases API | `appcast.xml` | `latest.json` 的 `version` 字段 | GitHub Releases API | GitHub Releases API |
+| 代码签名 | adhoc，未公证（签名损坏） | Developer ID，**已公证** | Developer ID，**已公证** | adhoc，未公证 | adhoc，未公证 |
+| 需要 `xattr` 绕过 | ✅ 需要 | ❌ 不需要 | ❌ 不需要 | ✅ 需要 | ✅ 需要 |
 
 **没有 GitHub 仓库的 cask 一样可以写**，只要满足两点：能拿到稳定的下载 URL，
 以及能找到版本信息源（如 Sparkle appcast、更新页、或自行写 livecheck 规则）。
@@ -64,6 +65,11 @@ Apple Silicon 和 Intel 当前使用同一个包与校验值。
 自行下载并替换。它要求在 macOS 13.5+ 运行，本 tap 只收录 Apple Silicon 包。
 应用读写与 `pi` CLI 共用的 `~/.pi/agent`，因此 `zap` 清单刻意不包含该目录；
 如需彻底删除 pi 的数据，请自行处理。
+
+`hongguo-player` 同样支持应用内自动更新，并声明 `auto_updates true`。上游提供
+Intel 与 Apple Silicon 通用的 `macos-universal.zip`，本 tap 按个人使用只收录并
+限定 `arm64`。应用未签名且未公证，安装后通过 `xattr -cr` 清除隔离属性；
+其默认数据目录为 `~/Library/Application Support/hgplayer`，包含登录状态、缓存与下载的视频。
 
 ---
 
@@ -232,6 +238,9 @@ GitHub Actions、npm、pip 等生态的依赖），所以本 tap 的版本更新
   未启动应用验证实际数据路径；用户主动导出的文档与录音不在清理清单中。
 - `pi-web` 的 `zap trash` 清单依据官方 macOS 应用文档中的路径配置，
   不包含与 `pi` CLI 共用的 `~/.pi/agent`。
+- `hongguo-player` 的 `zap trash` 清单包含官方文档说明的默认数据目录
+  `~/Library/Application Support/hgplayer` 以及按 bundle ID `com.wails.hgplayer`
+  推导的缓存、偏好和 WebKit 路径；若在应用内修改过数据目录，`--zap` 不会清理新位置。
 - 其他 cask 的 `zap trash` 清单基于各自应用的标准路径推导。首次
   `brew uninstall --zap` 后建议核对实际残留并按需修正。
 
