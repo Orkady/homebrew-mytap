@@ -1,6 +1,6 @@
 cask "hover-translate" do
-  version "1.5.6"
-  sha256 "57116a34c3069c718d8456fd87c30765a537e6d8824997c8b96f61beb18ae1c5"
+  version "1.5.7"
+  sha256 "c7c642af7c564aabac84154b71c990dc1609cea94df32050bdc4efb298d3637a"
 
   url "https://hover-translate.oss-cn-beijing.aliyuncs.com/releases/Hover%20Translate-#{version}.dmg"
   name "Hover Translate"
@@ -9,7 +9,7 @@ cask "hover-translate" do
 
   livecheck do
     url "https://hover-translate.oss-cn-beijing.aliyuncs.com/appcast.xml"
-    strategy :sparkle
+    strategy :sparkle, &:short_version
   end
 
   depends_on macos: :sonoma
