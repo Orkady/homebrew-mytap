@@ -29,8 +29,10 @@ cask "pi-web" do
   uninstall quit: "io.github.agegr.pi-web"
 
   zap trash: [
-    "~/Library/Application Support/Pi Web",
+    "~/Library/Caches/io.github.agegr.pi-web",
     "~/Library/Caches/Pi Web",
+    "~/Library/HTTPStorages/io.github.agegr.pi-web",
     "~/Library/Logs/Pi Web",
+    "~/Library/Preferences/io.github.agegr.pi-web.plist",
   ]
 end

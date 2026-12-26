@@ -18,11 +18,9 @@ cask "mygo-music" do
   app "MyGo Music.app"
 
   zap trash: [
-    "~/Library/Application Support/dev.egoist.music",
-    "~/Library/Caches/dev.egoist.music",
-    "~/Library/Logs/dev.egoist.music",
+    "~/Library/Application Support/MyGo Music",
+    "~/Library/Caches/MyGo Music",
+    "~/Library/Logs/MyGo Music",
     "~/Library/Preferences/dev.egoist.music.plist",
-    "~/Library/Saved Application State/dev.egoist.music.savedState",
-    "~/Library/WebKit/dev.egoist.music",
   ]
 end

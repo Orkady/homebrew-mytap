@@ -236,8 +236,11 @@ GitHub Actions、npm、pip 等生态的依赖），所以本 tap 的版本更新
 - `bageshuo` 的 `zap trash` 清单按应用标识 `com.bageshuo` 的标准路径配置，
   只在显式执行 `brew uninstall --zap` 时清理，可能包含偏好、登录状态与本地历史。
   未启动应用验证实际数据路径；用户主动导出的文档与录音不在清理清单中。
-- `pi-web` 的 `zap trash` 清单依据官方 macOS 应用文档中的路径配置，
-  不包含与 `pi` CLI 共用的 `~/.pi/agent`。
+- `pi-web` 的 `zap trash` 清单依据实际安装后的数据目录配置（`Pi Web` 缓存/日志与
+  `io.github.agegr.pi-web` 缓存、HTTPStorages、偏好），不包含与 `pi` CLI 共用的
+  `~/.pi/agent`。
+- `mygo-music` 的数据目录使用显示名 `MyGo Music`（不是 bundle ID
+  `dev.egoist.music`），`zap trash` 按实际路径配置，仅偏好文件保留 bundle ID 名。
 - `hongguo-player` 的 `zap trash` 清单包含官方文档说明的默认数据目录
   `~/Library/Application Support/hgplayer` 以及按 bundle ID `com.wails.hgplayer`
   推导的缓存、偏好和 WebKit 路径；若在应用内修改过数据目录，`--zap` 不会清理新位置。
